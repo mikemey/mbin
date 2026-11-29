@@ -1,4 +1,26 @@
 #!/usr/bin/env bash
+
+# Alternatives when tput is available:
+#readonly BOLD="$(tput bold 2>/dev/null || echo '')"
+#readonly GREY="$(tput setaf 8 2>/dev/null || echo '')"
+#readonly UNDERLINE="$(tput smul 2>/dev/null || echo '')"
+#readonly RED="$(tput setaf 1 2>/dev/null || echo '')"
+#readonly GREEN="$(tput setaf 2 2>/dev/null || echo '')"
+#readonly YELLOW="$(tput setaf 3 2>/dev/null || echo '')"
+#readonly BLUE="$(tput setaf 4 2>/dev/null || echo '')"
+#readonly MAGENTA="$(tput setaf 5 2>/dev/null || echo '')"
+#readonly CYAN="$(tput setaf 6 2>/dev/null || echo '')"
+#readonly NO_COLOR="$(tput sgr0 2>/dev/null || echo '')"
+#readonly CLEAR_LAST_MSG="\033[1F\033[0K"
+
+#colorchart
+#for i in $(seq 1 256); do
+#  NO_COLOR="$(tput sgr0)"
+#  tput bold
+#  tput setaf $i
+#  echo "This is color $i${NO_COLOR} end"
+#done
+
 # foreground colors
 export set FG_DEFAULT="\033[39m"
 export set FG_BLACK="\033[30m"
