@@ -6,8 +6,8 @@ import sys
 sys.path.append(os.environ['MBIN'])
 import mail_sender as mails
 
-url = 'https://{}/api/version'.format(os.environ['MSMSERVER'])
-version_fname = '{}/tantalus/is_online.ts'.format(os.environ['LOGDIR'])
+url = f'https://{os.environ['MSMSERVER']}/api/version'
+version_fname = f'{os.environ['LOGDIR']}/tantalus/is_online.ts'
 
 
 def check_server_time(current_version):
@@ -25,11 +25,11 @@ def update_server_time(current_version):
 
 def notify(msg):
     if isinstance(msg, Exception):
-        print('error: {}'.format(msg))
-        mails.send('[tantalus] Server check error', 'An error occurred:\n{}'.format(msg))
+        print(f'error: {msg}')
+        mails.send('[tantalus] Server check error', f'An error occurred:\n{msg}')
     else:
-        print('restarted: {}'.format(msg))
-        mails.send('[tantalus] Server restarted', 'Start time: {}'.format(msg))
+        print(f'restarted: {msg}')
+        mails.send('[tantalus] Server restarted', f'Start time: {msg}')
 
 
 try:

@@ -21,8 +21,8 @@ SITE_URL = 'https://ev-database.org'
 def send_mail(title, body):
     print(title)
     mails.send(
-        u'[{}] {}'.format(QUALIFIER, title),
-        u'URL: {}\n{}'.format(SITE_URL, body),
+        f'[{QUALIFIER}] {title}',
+        f'URL: {SITE_URL}\n{body}',
         True
     )
 

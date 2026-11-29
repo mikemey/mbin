@@ -10,8 +10,8 @@ import requests
 from dateutil import parser
 from tzlocal import get_localzone
 
-wr_murl = 'https://{}/workout-records/api/metadata'.format(environ['MSMSERVER'])
-tantalus_murl = 'https://{}/api/metadata/schedule'.format(environ['MSMSERVER'])
+wr_murl = f'https://{environ['MSMSERVER']}/workout-records/api/metadata'
+tantalus_murl = f'https://{environ['MSMSERVER']}/api/metadata/schedule'
 log_dir = environ['LOGDIR']
 mbin_dir = environ['MBIN']
 db_backup_dir = environ['BAKDIR']
@@ -20,18 +20,18 @@ FILE_KEY = 'file'
 DIR_KEY = 'dir'
 NAME_KEY = 'name'
 checks = [
-    {FILE_KEY: log_dir + '/checks/bitcoind.log', NAME_KEY: 'Bitcoin'},
-    {FILE_KEY: log_dir + '/checks/monero.log', NAME_KEY: 'Monero'},
-    {FILE_KEY: log_dir + '/tantalus/is_online.log', NAME_KEY: 'Tantalus online'},
-    {FILE_KEY: log_dir + '/tantalus/scheduler.check.log', NAME_KEY: 'Tantalus scheduler'},
-    {FILE_KEY: log_dir + '/workout-records/is_online.log', NAME_KEY: 'Workout records'},
-    {FILE_KEY: log_dir + '/dms.log', NAME_KEY: 'DMS log'},
-    {FILE_KEY: mbin_dir + '/dead_man_switch.check', NAME_KEY: 'DM check file'},
-    {FILE_KEY: log_dir + '/restart_setup.log', NAME_KEY: 'Qnap'}
+    {FILE_KEY: f'{log_dir}/checks/bitcoind.log', NAME_KEY: 'Bitcoin'},
+    {FILE_KEY: f'{log_dir}/checks/monero.log', NAME_KEY: 'Monero'},
+    {FILE_KEY: f'{log_dir}/tantalus/is_online.log', NAME_KEY: 'Tantalus online'},
+    {FILE_KEY: f'{log_dir}/tantalus/scheduler.check.log', NAME_KEY: 'Tantalus scheduler'},
+    {FILE_KEY: f'{log_dir}/workout-records/is_online.log', NAME_KEY: 'Workout records'},
+    {FILE_KEY: f'{log_dir}/dms.log', NAME_KEY: 'DMS log'},
+    {FILE_KEY: f'{mbin_dir}/dead_man_switch.check', NAME_KEY: 'DM check file'},
+    {FILE_KEY: f'{log_dir}/restart_setup.log', NAME_KEY: 'Qnap'}
 ]
 db_backup_checks = [
-    {DIR_KEY: db_backup_dir + '/tantalus', NAME_KEY: 'Tantalus'},
-    {DIR_KEY: db_backup_dir + '/workout-records', NAME_KEY: 'Workout records'}
+    {DIR_KEY: f'{db_backup_dir}/tantalus', NAME_KEY: 'Tantalus'},
+    {DIR_KEY: f'{db_backup_dir}/workout-records', NAME_KEY: 'Workout records'}
 ]
 db_backup_size_threshold = 20000
 

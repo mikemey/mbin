@@ -6,8 +6,8 @@ import sys
 sys.path.append(os.environ['MBIN'])
 import mail_sender as mails
 
-url = 'https://{}/api/metadata/schedule'.format(os.environ['MSMSERVER'])
-schedule_data_filename = '{}/tantalus/scheduler.ts'.format(os.environ['LOGDIR'])
+url = f'https://{os.environ['MSMSERVER']}/api/metadata/schedule'
+schedule_data_filename = f'{os.environ['LOGDIR']}/tantalus/scheduler.ts'
 
 
 def check_metadata(current_metadata):
@@ -24,11 +24,11 @@ def update_metadata(current_metadata):
 
 def notify(msg):
     if isinstance(msg, Exception):
-        print('error: {}'.format(msg))
-        mails.send('[tantalus] Server metadata check error', 'An error occurred:\n{}'.format(msg))
+        print(f'error: {msg}')
+        mails.send('[tantalus] Server metadata check error', f'An error occurred:\n{msg}')
     else:
-        print('scheduler not running since: {}'.format(msg))
-        mails.send('[tantalus] Scheduler down', 'Last metadata: {}'.format(msg))
+        print(f'scheduler not running since: {msg}')
+        mails.send('[tantalus] Scheduler down', f'Last metadata: {msg}')
 
 
 try:

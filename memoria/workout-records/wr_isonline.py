@@ -6,8 +6,8 @@ import sys
 sys.path.append(os.environ['MBIN'])
 import mail_sender as mails
 
-url = 'https://{}/workout-records/api/version'.format(os.environ['MSMSERVER'])
-version_fname = '{}/workout-records/is_online.ts'.format(os.environ['LOGDIR'])
+url = f'https://{os.environ['MSMSERVER']}/workout-records/api/version'
+version_fname = f'{os.environ['LOGDIR']}/workout-records/is_online.ts'
 
 
 def check_server_time(current_version):
@@ -25,11 +25,11 @@ def update_server_time(current_version):
 
 def notify(msg):
     if isinstance(msg, Exception):
-        print('error: {}'.format(msg))
-        mails.send('[workout-records] Server check error', 'An error occurred:\n{}'.format(msg))
+        print(f'error: {msg}')
+        mails.send('[workout-records] Server check error', f'An error occurred:\n{msg}')
     else:
-        print('restarted: {}'.format(msg))
-        mails.send('[workout-records] Server restarted', 'Start time: {}'.format(msg))
+        print(f'restarted: {msg}')
+        mails.send('[workout-records] Server restarted', f'Start time: {msg}')
 
 
 try:
