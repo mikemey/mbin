@@ -13,6 +13,7 @@ from tzlocal import get_localzone
 wr_murl = 'https://{}/workout-records/api/metadata'.format(environ['MSMSERVER'])
 tantalus_murl = 'https://{}/api/metadata/schedule'.format(environ['MSMSERVER'])
 log_dir = environ['LOGDIR']
+mbin_dir = environ['MBIN']
 db_backup_dir = environ['BAKDIR']
 
 FILE_KEY = 'file'
@@ -24,6 +25,8 @@ checks = [
     {FILE_KEY: log_dir + '/tantalus/is_online.log', NAME_KEY: 'Tantalus online'},
     {FILE_KEY: log_dir + '/tantalus/scheduler.check.log', NAME_KEY: 'Tantalus scheduler'},
     {FILE_KEY: log_dir + '/workout-records/is_online.log', NAME_KEY: 'Workout records'},
+    {FILE_KEY: log_dir + '/dms.log', NAME_KEY: 'DMS log'},
+    {FILE_KEY: mbin_dir + '/dead_man_switch.check', NAME_KEY: 'DM check file'},
     {FILE_KEY: log_dir + '/restart_setup.log', NAME_KEY: 'Qnap'}
 ]
 db_backup_checks = [
