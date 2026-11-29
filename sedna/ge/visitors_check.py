@@ -57,6 +57,7 @@ class VisitorCheck:
             with open(VISITORS_FILE, "a", encoding="utf-8") as file:
                 for visitor in export_visitors:
                     file.write(f"{visitor.to_line(timestamp)}\n")
+                    print(f"new visitor: {visitor.user_id}")
         else:
             print("No new visitors found")
 
