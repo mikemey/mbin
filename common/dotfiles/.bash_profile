@@ -10,11 +10,15 @@ PATH="$PATH:~/bin:$MBIN/common"
 
 source $MBIN/common/dotfiles/bash_colors
 
-function parse_git_branch () {
+function _ps1_parse_git_branch () {
   git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/[\1]/'
 }
 
-PS1='\[\033[01;32m\]`pwd`\[\033[00m\] \D{%F} \t \[\033[01;33m\]$(parse_git_branch)\[\033[00m\] \n\$ '
+function _ps1_private_indicator() {
+    [[ "${LOGHISTORY}" == "false" ]] && printf '🔒 '
+}
+
+PS1='\[\033[01;32m\]`pwd`\[\033[00m\] \D{%F} \t $(_ps1_private_indicator) \[\033[01;33m\]$(_ps1_parse_git_branch)\[\033[00m\] \n\$ '
 
 if [[ -f ~/.bash_aliases ]]; then
   source ~/.bash_aliases
