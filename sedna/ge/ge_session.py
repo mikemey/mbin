@@ -15,23 +15,28 @@ class GESession:
         return self.__session
 
     def login(self):
-        response = self.session.post(
-            f"{BASE_URL}/login?-1.0-login-form-login~submit",
-            headers={
-                "Accept": "application/xml, text/xml, */*; q=0.01",
-                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-            },
+        self._login()
+        self._switch_to_old_ui()
+        self.__logged_in = True
+
+    def _login(self):
+        response = self.__post(
+            f"{BASE_URL}/res/v1/user/login",
             data={
-                "login-email": GE_EMAIL,
-                "login-password": GE_PASSWORD,
-                "login-submit": "1",
+                "email": GE_EMAIL,
+                "password": GE_PASSWORD,
+                "rememberMe": "true",
             },
         )
 
-        if response.status_code == 200:
-            self.__logged_in = True
-        else:
-            raise ValueError("login failed: " + str(response.text))
+        if response.status_code != 200:
+            raise ValueError("login failed: " + str(response))
+
+    def _switch_to_old_ui(self):
+        response = self.__post(f"{BASE_URL}/res/v1/my/account/switch-ui")
+
+        if response.status_code != 200:
+            raise ValueError("switch to old UI failed: " + str(response))
 
     def fetch_index(self):
         return self.__fetch(f"{BASE_URL}/index")
@@ -60,6 +65,13 @@ class GESession:
 
     def fetch_profile(self, user_id):
         return self.__fetch(get_profile_link(user_id))
+
+    def __post(self, url, data=None):
+        return self.session.post(
+            url,
+            headers={"X-Synexit-Client": "frontend-ng"},
+            data=data,
+        )
 
     def __fetch(self, url):
         response = self.session.get(url)
