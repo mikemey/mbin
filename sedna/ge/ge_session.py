@@ -69,7 +69,10 @@ class GESession:
     def __post(self, url, data=None):
         return self.session.post(
             url,
-            headers={"X-Synexit-Client": "frontend-ng"},
+            headers={
+                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+                "X-Synexit-Client": "frontend-ng",
+            },
             data=data,
         )
 
